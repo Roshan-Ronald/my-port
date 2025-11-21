@@ -1,57 +1,68 @@
+// components/About.jsx
 import React from "react";
-import { FaReact, FaHtml5, FaCss3Alt } from "react-icons/fa";
-import { SiJavascript } from "react-icons/si";
+import { FaInstagram, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
-function About() {
+export default function About() {
+  const navigate = useNavigate();
   return (
     <section
       id="about"
-      className="bg-[#171B22] min-h-[60vh] flex items-center justify-center px-4 py-20"
+      className="bg-[#F7F7F8] w-full py-12 md:py-20 px-6"
+      aria-labelledby="about-heading"
     >
-      <div className="max-w-5xl w-full flex flex-col md:flex-row justify-center items-center gap-16">
-        <div className="relative min-w-[320px] min-h-[320px] flex items-center justify-center">
-          <div className="w-[320px] h-[320px] rounded-full border border-cyan-400/60 absolute animate-spin-slow pointer-events-none"></div>
-          <img
-            src="/images/myphoto.jpg"
-            alt="Profile"
-            className="w-[260px] h-[260px] object-cover rounded-full border-4 border-gray-800 shadow-lg relative z-10"
-          />
-
-
-          <span className="absolute left-0 top-1/2 -translate-y-1/2 bg-white rounded-full w-14 h-14 flex items-center justify-center border-[3px] border-white shadow-xl">
-            <FaHtml5 className="text-orange-600 text-4xl" />
-          </span>
-          <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/4 bg-yellow-400 rounded-full w-14 h-14 flex items-center justify-center border-[3px] border-white shadow-xl">
-            <SiJavascript className="text-black text-3xl" />
-          </span>
-          <span className="absolute left-8 bottom-3 bg-[#171B22] rounded-full w-14 h-14 flex items-center justify-center border-[3px] border-cyan-400 shadow-xl">
-            <FaReact className="text-cyan-300 text-4xl" />
-          </span>
-          <span className="absolute right-7 bottom-3 bg-white rounded-full w-14 h-14 flex items-center justify-center border-[3px] border-white shadow-xl">
-            <FaCss3Alt className="text-blue-600 text-4xl" />
-          </span>
-        </div>
-        <div className="flex-1 max-w-xl">
-          <span className="text-xs tracking-widest text-gray-400">MY BIO</span>
-          <h2 className="text-4xl font-bold text-white mb-8 mt-2">
-            About <span className="text-cyan-400">me.</span>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div className="order-2 md:order-1 text-center md:text-left">
+          <h2
+            id="about-heading"
+            className="text-2xl md:text-4xl font-bold text-gray-900 mb-3 text-center md:text-left"
+          >
+            About me
           </h2>
-          <div className="text-gray-300 text-base md:text-lg space-y-5 leading-relaxed">
-            <p>
-              I’m <span className="font-semibold text-white">Sahaya Roshan Ronald</span>, a B.Com graduate turned front-end developer passionate about <span className="font-semibold text-white">React.js</span>, responsive design, and UI/UX. I love bringing ideas to life through clean code, animations, and engaging user experiences.
-            </p>
-            <p>
-              Skilled in <span className="font-semibold text-white">HTML</span>, <span className="font-semibold text-white">CSS</span>, <span className="font-semibold text-white">Bootstrap</span>, <span className="font-semibold text-white">Tailwind CSS</span>, <span className="font-semibold text-white">JavaScript</span>, <span className="font-semibold text-white">React.js</span> and <span className="font-semibold text-white">MySQL</span>. I’m passionate about building intuitive web interfaces and continuously improving my craft.
-            </p>
-            <p>
-              Currently seeking opportunities to contribute to meaningful projects and grow as a front-end developer.
-            </p>
-          </div>
 
+          <div className="w-20 h-[3px] bg-[#f4c839] rounded-md mb-8 mx-auto md:mx-0" />
+
+          <p className="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">
+            I’m <strong className="text-gray-900">Sahaya Roshan Ronald</strong>, a frontend developer focused on React.js,
+            clean UI, responsive layouts, and seamless user experience. I build modern interfaces with attention to
+            accessibility and performance.
+          </p>
+
+          <p className="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">
+            Skilled in <strong>HTML</strong>, <strong>CSS</strong>, <strong>Tailwind</strong>, <strong>Bootstrap</strong>,
+            <strong> JavaScript</strong>, <strong>React.js</strong>, and <strong>MySQL</strong>.
+          </p>
+
+          <p className="text-gray-600 leading-relaxed mb-6 text-sm md:text-base">
+            Actively seeking opportunities to contribute to meaningful projects and grow as a front-end developer.
+          </p>
+
+          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 gap-4 justify-center md:justify-start">
+            <button
+              onClick={() => navigate("/resume")}
+              className="inline-block bg-yellow-400 text-black font-semibold px-5 py-2 rounded-md text-sm md:text-base hover:bg-yellow-500 transition"
+              aria-label="View Resume"
+            >
+              View Resume
+            </button>
+
+
+          </div>
+        </div>
+
+        <div className="order-1 md:order-2 flex justify-center md:justify-end">
+          <div className="relative flex items-center justify-center">
+            <div className="bg-yellow-400 rounded-full blur-sm absolute" style={{ width: "28vw", height: "28vw", maxWidth: 420, maxHeight: 420, zIndex: 0 }} aria-hidden="true" />
+            <img
+              src="/images/myphoto.jpg"
+              alt="Sahaya Roshan Ronald"
+              loading="lazy"
+              className="relative z-10 object-cover rounded-full shadow-xl"
+              style={{ width: "22vw", height: "22vw", maxWidth: 360, maxHeight: 360, minWidth: 120, minHeight: 120 }}
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
-export default About;
