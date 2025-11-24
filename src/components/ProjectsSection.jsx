@@ -6,21 +6,21 @@ const projects = [
     description:
       "Lorem ipsum dolor sit amet consectetur. In order to show how to create an interface in Figma using a portfolio as an example.",
     img: "/images/background.jpg",
-    link: "#",
+    link: "https://techpro-itsolutions.netlify.app/",
   },
   {
     name: "Military Asset Management",
     description:
       "Write here your role, your deliverables, or the project you completed. Two-three lines.",
     img: "/images/back.jpg",
-    link: "#",
+    link: "https://miltaryassets.netlify.app/",
   },
   {
     name: "Hand Cricket Game",
     description:
       "You can also add in this description the type of the project: it is made for web, mobile, desktop.",
     img: "/images/project.avif",
-    link: "#",
+    link: "https://cricket2025.netlify.app/",
   },
 ];
 
